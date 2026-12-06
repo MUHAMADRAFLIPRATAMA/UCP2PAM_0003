@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: TernakKU API
+  version: 1.0.0
+  description: REST API manajemen hewan ternak
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Local
+  - url: http://192.168.1.8:3001/api/v1
+    description: Production
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Auth:
+      type: object
+      required: [username, email, password]
+      properties:
+        username: { type: string, example: peternak }
+        email: { type: string, format: email, example: peternak@example.com }
+        password: { type: string, format: password, example: Rahasia123! }
+    Hewan:
+      type: object
+      required: [nama, jenis, harga, tanggal_lahir]
+      properties:
+        id: { type: integer, readOnly: true }
+        nama: { type: string, example: Sapi Limousin }
+        jenis: { type: string, example: Sapi }
+        tanggal_lahir: { type: string, format: date, example: '2024-01-15' }
+        harga: { type: integer, example: 15000000 }
+        status: { type: string, enum: [tersedia, terjual], example: tersedia }
+paths:
+  /auth/register:
+    post:
+      tags: [Auth]
+      summary: Registrasi akun
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Auth' }
+      responses: { '201': { description: Berhasil }, '400': { description: Validasi gagal } }
+  /auth/login:
+    post:
+      tags: [Auth]
+      summary: Login dan ambil JWT
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses: { '200': { description: Berhasil }, '401': { description: Kredensial salah } }
+  /hewan:
+    get:
+      tags: [Hewan]
+      security: [{ bearerAuth: [] }]
+      summary: Ambil semua hewan
+      responses: { '200': { description: Berhasil }, '401': { description: Token tidak valid } }
+    post:
+      tags: [Hewan]
+      security: [{ bearerAuth: [] }]
+      summary: Tambah hewan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Hewan' }
+      responses: { '201': { description: Berhasil }, '400': { description: Validasi gagal } }
+  /hewan/{id}:
+    parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
+    get:
+      tags: [Hewan]
+      security: [{ bearerAuth: [] }]
+      summary: Ambil satu hewan
+      responses: { '200': { description: Berhasil }, '404': { description: Tidak ditemukan } }
+    put:
+      tags: [Hewan]
+      security: [{ bearerAuth: [] }]
+      summary: Ubah hewan
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/Hewan' }
+      responses: { '200': { description: Berhasil }, '400': { description: Validasi gagal } }
+    delete:
+      tags: [Hewan]
+      security: [{ bearerAuth: [] }]
+      summary: Hapus hewan
+      responses: { '200': { description: Berhasil }, '404': { description: Tidak ditemukan } }
