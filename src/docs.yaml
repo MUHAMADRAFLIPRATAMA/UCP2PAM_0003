@@ -1,4 +1,4 @@
-openapi: 3.0.3
+openapi: 3.1.0
 info:
   title: TernakKU API
   version: 1.0.0
@@ -35,7 +35,7 @@ components:
 paths:
   /auth/register:
     post:
-      tags: [Auth]
+      tags: [auth]
       summary: Registrasi akun
       requestBody:
         required: true
@@ -45,7 +45,7 @@ paths:
       responses: { '201': { description: Berhasil }, '400': { description: Validasi gagal } }
   /auth/login:
     post:
-      tags: [Auth]
+      tags: [auth]
       summary: Login dan ambil JWT
       requestBody:
         required: true
@@ -60,12 +60,12 @@ paths:
       responses: { '200': { description: Berhasil }, '401': { description: Kredensial salah } }
   /hewan:
     get:
-      tags: [Hewan]
+      tags: [hewan]
       security: [{ bearerAuth: [] }]
       summary: Ambil semua hewan
       responses: { '200': { description: Berhasil }, '401': { description: Token tidak valid } }
     post:
-      tags: [Hewan]
+      tags: [hewan]
       security: [{ bearerAuth: [] }]
       summary: Tambah hewan
       requestBody:
@@ -77,12 +77,12 @@ paths:
   /hewan/{id}:
     parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
     get:
-      tags: [Hewan]
+      tags: [hewan]
       security: [{ bearerAuth: [] }]
       summary: Ambil satu hewan
       responses: { '200': { description: Berhasil }, '404': { description: Tidak ditemukan } }
     put:
-      tags: [Hewan]
+      tags: [hewan]
       security: [{ bearerAuth: [] }]
       summary: Ubah hewan
       requestBody:
@@ -92,7 +92,7 @@ paths:
             schema: { $ref: '#/components/schemas/Hewan' }
       responses: { '200': { description: Berhasil }, '400': { description: Validasi gagal } }
     delete:
-      tags: [Hewan]
+      tags: [hewan]
       security: [{ bearerAuth: [] }]
       summary: Hapus hewan
       responses: { '200': { description: Berhasil }, '404': { description: Tidak ditemukan } }
