@@ -1,7 +1,12 @@
 .env
+.env.*
+!.env.example
 node_modules/
-*.log
 mobile/.gradle/
 mobile/.idea/
 mobile/**/build/
 mobile/local.properties
+*.log
+
+backend/.env
+backend/node_modules/
