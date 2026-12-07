@@ -8,6 +8,13 @@ require('dotenv').config();
 
 const app = express();
 app.use(express.json());
+app.get('/', (req, res) => {
+  res.json({
+    name: 'TernakKU API',
+    status: 'UP',
+    docs: '/docs/'
+  });
+});
 app.get('/health', async (req, res) => {
   try {
     await db.sequelize.authenticate();
