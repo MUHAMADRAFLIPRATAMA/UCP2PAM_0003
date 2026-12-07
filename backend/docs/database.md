@@ -1,3 +1,0 @@
-# database
-
-TernakKU project documentation.

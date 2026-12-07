@@ -1,3 +1,0 @@
-# security
-
-TernakKU project documentation.

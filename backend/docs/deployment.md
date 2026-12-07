@@ -1,3 +1,0 @@
-# deployment
-
-TernakKU project documentation.
