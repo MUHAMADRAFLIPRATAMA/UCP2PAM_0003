@@ -4,8 +4,8 @@ info:
   version: 1.0.0
   description: REST API manajemen hewan ternak
 servers:
-  - url: https://api.ternakrafli.my.id/api/v1
-    description: Production
+  - url: /api/v1
+    description: Current server
 components:
   securitySchemes:
     bearerAuth:
