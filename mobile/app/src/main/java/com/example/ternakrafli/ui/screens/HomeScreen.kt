@@ -14,7 +14,11 @@ import com.example.ternakrafli.viewmodel.TernakViewModel
 fun HomeScreen(vm: TernakViewModel, onLogout: () -> Unit, onAdd: () -> Unit, onEdit: (Hewan) -> Unit) {
     val state by vm.state.collectAsState()
     LaunchedEffect(Unit) { vm.load() }
-    Column(Modifier.fillMaxSize().padding(20.dp)) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(20.dp)
+    ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             Column { Text("Katalog Ternak", style = MaterialTheme.typography.headlineMedium); Text("Data terbaru peternakan") }
             TextButton(onClick = { vm.logout(); onLogout() }) { Text("Keluar") }

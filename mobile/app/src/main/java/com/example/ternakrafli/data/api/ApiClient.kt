@@ -24,7 +24,13 @@ private class AuthInterceptor : Interceptor {
 object ApiClient {
     val api: TernakApi = Retrofit.Builder()
         .baseUrl(BuildConfig.API_BASE_URL)
-        .client(OkHttpClient.Builder().addInterceptor(AuthInterceptor()).connectTimeout(20, TimeUnit.SECONDS).build())
+        .client(
+            OkHttpClient.Builder()
+                .addInterceptor(AuthInterceptor())
+                .connectTimeout(20, TimeUnit.SECONDS)
+                .build()
+        )
         .addConverterFactory(GsonConverterFactory.create())
-        .build().create(TernakApi::class.java)
+        .build()
+        .create(TernakApi::class.java)
 }

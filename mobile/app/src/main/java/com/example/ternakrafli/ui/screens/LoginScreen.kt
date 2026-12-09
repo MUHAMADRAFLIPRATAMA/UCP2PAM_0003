@@ -12,7 +12,12 @@ fun LoginScreen(vm: TernakViewModel, onSuccess: () -> Unit, onRegister: () -> Un
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val state by vm.state.collectAsState()
-    Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(28.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
         Text("TernakKU", style = MaterialTheme.typography.displaySmall, color = MaterialTheme.colorScheme.primary)
         Text("Kelola katalog ternak lebih rapi", style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.height(28.dp))

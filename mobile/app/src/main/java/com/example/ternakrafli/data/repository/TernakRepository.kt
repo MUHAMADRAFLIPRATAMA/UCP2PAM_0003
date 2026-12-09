@@ -12,10 +12,19 @@ class TernakRepository {
         Session.token = token
         return token
     }
-    suspend fun register(username: String, email: String, password: String) = api.register(RegisterRequest(username, email, password))
+
+    suspend fun register(username: String, email: String, password: String) =
+        api.register(RegisterRequest(username, email, password))
+
     suspend fun getHewan() = api.getHewan().data.orEmpty()
+
     suspend fun create(request: HewanRequest) = api.create(request).data
+
     suspend fun update(id: Int, request: HewanRequest) = api.update(id, request).data
+
     suspend fun delete(id: Int) = api.delete(id)
-    fun logout() { Session.token = null }
+
+    fun logout() {
+        Session.token = null
+    }
 }

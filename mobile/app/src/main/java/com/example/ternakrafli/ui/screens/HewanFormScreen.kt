@@ -18,7 +18,11 @@ fun HewanFormScreen(vm: TernakViewModel, item: Hewan?, onSaved: () -> Unit, onBa
     var status by remember { mutableStateOf(item?.status ?: "tersedia") }
     var error by remember { mutableStateOf<String?>(null) }
 
-    Column(Modifier.fillMaxSize().padding(24.dp)) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(24.dp)
+    ) {
         Text(if (item == null) "Tambah Hewan" else "Edit Hewan", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(20.dp))
         OutlinedTextField(nama, { nama = it }, label = { Text("Nama") }, modifier = Modifier.fillMaxWidth(), singleLine = true)

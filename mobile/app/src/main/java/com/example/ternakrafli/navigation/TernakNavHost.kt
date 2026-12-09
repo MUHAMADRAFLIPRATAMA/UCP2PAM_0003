@@ -16,14 +16,42 @@ fun TernakNavHost(vm: TernakViewModel) {
     val nav = rememberNavController()
     NavHost(navController = nav, startDestination = Routes.LOGIN) {
         composable(Routes.LOGIN) {
-            LoginScreen(vm, onSuccess = { nav.navigate(Routes.HOME) { popUpTo(Routes.LOGIN) { inclusive = true } } }, onRegister = { nav.navigate(Routes.REGISTER) })
+            LoginScreen(
+                vm,
+                onSuccess = {
+                    nav.navigate(Routes.HOME) {
+                        popUpTo(Routes.LOGIN) { inclusive = true }
+                    }
+                },
+                onRegister = { nav.navigate(Routes.REGISTER) }
+            )
         }
         composable(Routes.REGISTER) {
-            RegisterScreen(vm, onRegistered = { nav.popBackStack() }, onBack = { nav.popBackStack() })
+            RegisterScreen(
+                vm,
+                onRegistered = { nav.popBackStack() },
+                onBack = { nav.popBackStack() }
+            )
         }
         composable(Routes.HOME) {
-            HomeScreen(vm, onLogout = { nav.navigate(Routes.LOGIN) { popUpTo(Routes.HOME) { inclusive = true } } }, onAdd = { nav.navigate(Routes.FORM) }, onEdit = { nav.navigate("${Routes.FORM}/${it.id}") })
+            HomeScreen(
+                vm,
+                onLogout = {
+                    nav.navigate(Routes.LOGIN) {
+                        popUpTo(Routes.HOME) { inclusive = true }
+                    }
+                },
+                onAdd = { nav.navigate(Routes.FORM) },
+                onEdit = { nav.navigate("${Routes.FORM}/${it.id}") }
+            )
         }
-        composable(Routes.FORM) { HewanFormScreen(vm, null, onSaved = { nav.popBackStack() }, onBack = { nav.popBackStack() }) }
+        composable(Routes.FORM) {
+            HewanFormScreen(
+                vm,
+                null,
+                onSaved = { nav.popBackStack() },
+                onBack = { nav.popBackStack() }
+            )
+        }
     }
 }

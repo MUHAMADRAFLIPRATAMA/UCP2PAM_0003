@@ -13,7 +13,12 @@ fun RegisterScreen(vm: TernakViewModel, onRegistered: () -> Unit, onBack: () -> 
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val state by vm.state.collectAsState()
-    Column(Modifier.fillMaxSize().padding(28.dp), verticalArrangement = Arrangement.Center) {
+    Column(
+        Modifier
+            .fillMaxSize()
+            .padding(28.dp),
+        verticalArrangement = Arrangement.Center
+    ) {
         Text("Buat Akun", style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
         Spacer(Modifier.height(24.dp))
         OutlinedTextField(username, { username = it }, label = { Text("Username") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
