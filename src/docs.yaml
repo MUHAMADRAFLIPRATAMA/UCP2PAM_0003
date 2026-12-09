@@ -4,9 +4,7 @@ info:
   version: 1.0.0
   description: REST API manajemen hewan ternak
 servers:
-  - url: http://localhost:3000/api/v1
-    description: Local
-  - url: http://192.168.1.8:3001/api/v1
+  - url: https://api.ternakrafli.my.id/api/v1
     description: Production
 components:
   securitySchemes:
