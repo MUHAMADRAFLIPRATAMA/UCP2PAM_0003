@@ -13,6 +13,12 @@ interface TernakApi {
     @GET("api/v1/hewan")
     suspend fun getHewan(): ApiResponse<List<Hewan>>
 
+    @GET("api/v1/hewan/search")
+    suspend fun searchHewan(
+        @Query("nama") nama: String? = null,
+        @Query("jenis") jenis: String? = null
+    ): ApiResponse<List<Hewan>>
+
     @POST("api/v1/hewan")
     suspend fun create(@Body body: HewanRequest): ApiResponse<Hewan>
 

@@ -50,6 +50,13 @@ class TernakViewModel(private val repo: TernakRepository = TernakRepository()) :
             .onFailure { _state.value = _state.value.copy(loading = false, error = it.message) }
     }
 
+    fun search(nama: String? = null, jenis: String? = null) = viewModelScope.launch {
+        _state.value = _state.value.copy(loading = true, error = null)
+        runCatching { repo.searchHewan(nama, jenis) }
+            .onSuccess { _state.value = _state.value.copy(loading = false, items = it) }
+            .onFailure { _state.value = _state.value.copy(loading = false, error = it.message) }
+    }
+
     fun save(request: HewanRequest, id: Int? = null) = viewModelScope.launch {
         runCatching { if (id == null) repo.create(request) else repo.update(id, request) }
             .onSuccess { load() }

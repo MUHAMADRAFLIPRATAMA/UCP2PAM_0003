@@ -18,6 +18,9 @@ class TernakRepository {
 
     suspend fun getHewan() = api.getHewan().data.orEmpty()
 
+    suspend fun searchHewan(nama: String? = null, jenis: String? = null) =
+        api.searchHewan(nama, jenis).data.orEmpty()
+
     suspend fun create(request: HewanRequest) = api.create(request).data
 
     suspend fun update(id: Int, request: HewanRequest) = api.update(id, request).data
