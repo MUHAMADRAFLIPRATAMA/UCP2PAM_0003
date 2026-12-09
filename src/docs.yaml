@@ -74,6 +74,15 @@ paths:
           application/json:
             schema: { $ref: '#/components/schemas/Hewan' }
       responses: { '201': { description: Berhasil }, '400': { description: Validasi gagal } }
+  /hewan/search:
+    get:
+      tags: [hewan]
+      security: [{ bearerAuth: [] }]
+      summary: Cari hewan berdasarkan nama atau jenis
+      parameters:
+        - { name: nama, in: query, required: false, schema: { type: string } }
+        - { name: jenis, in: query, required: false, schema: { type: string } }
+      responses: { '200': { description: Berhasil }, '401': { description: Token tidak valid } }
   /hewan/{id}:
     parameters: [{ name: id, in: path, required: true, schema: { type: integer } }]
     get:

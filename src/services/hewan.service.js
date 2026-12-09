@@ -1,3 +1,4 @@
+const { Op } = require('sequelize');
 const { db } = require('../models');
 
 class HewanService {
@@ -16,6 +17,23 @@ class HewanService {
 
   static async getAll() {
     return await db.Hewan.findAll({
+      order: [['createdAt', 'DESC']]
+    });
+  }
+
+  static async search(query) {
+    const filters = [];
+
+    if (query.nama) {
+      filters.push({ nama: { [Op.like]: `%${query.nama}%` } });
+    }
+
+    if (query.jenis) {
+      filters.push({ jenis: { [Op.like]: `%${query.jenis}%` } });
+    }
+
+    return await db.Hewan.findAll({
+      where: filters.length ? { [Op.or]: filters } : undefined,
       order: [['createdAt', 'DESC']]
     });
   }

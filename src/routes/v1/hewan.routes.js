@@ -6,6 +6,7 @@ const authMiddleware = require('../../middlewares/auth.middleware');
 router.use(authMiddleware);
 
 router.get('/', hewanController.getMany);
+router.get('/search', hewanController.search);
 router.get('/:id', hewanController.getOne);
 router.post('/', hewanController.create);
 router.put('/:id', hewanController.update);
