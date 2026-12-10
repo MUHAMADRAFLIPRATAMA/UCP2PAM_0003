@@ -2,9 +2,11 @@ package com.example.ternakrafli.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.*
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.example.ternakrafli.ui.screens.HewanFormScreen
 import com.example.ternakrafli.ui.screens.HomeScreen
 import com.example.ternakrafli.ui.screens.LoginScreen
@@ -43,6 +45,19 @@ fun TernakNavHost(vm: TernakViewModel) {
                 },
                 onAdd = { nav.navigate(Routes.FORM) },
                 onEdit = { nav.navigate("${Routes.FORM}/${it.id}") }
+            )
+        }
+        composable(
+            route = Routes.EDIT_FORM,
+            arguments = listOf(navArgument(Routes.ITEM_ID) { type = NavType.IntType })
+        ) { entry ->
+            val itemId = entry.arguments?.getInt(Routes.ITEM_ID)
+            val item = vm.state.collectAsState().value.items.firstOrNull { it.id == itemId }
+            HewanFormScreen(
+                vm,
+                item,
+                onSaved = { nav.popBackStack() },
+                onBack = { nav.popBackStack() }
             )
         }
         composable(Routes.FORM) {
