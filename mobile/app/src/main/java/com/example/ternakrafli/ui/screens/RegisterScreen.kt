@@ -21,18 +21,55 @@ fun RegisterScreen(vm: TernakViewModel, onRegistered: () -> Unit, onBack: () -> 
             .padding(dimensionResource(R.dimen.auth_screen_padding)),
         verticalArrangement = Arrangement.Center
     ) {
-        Text(stringResource(R.string.register_title), style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary)
+        Text(
+            stringResource(R.string.register_title),
+            style = MaterialTheme.typography.headlineMedium,
+            color = MaterialTheme.colorScheme.primary
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.register_title_spacing)))
-        OutlinedTextField(username, { username = it }, label = { Text(stringResource(R.string.username)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(
+            value = username,
+            onValueChange = { username = it },
+            label = { Text(stringResource(R.string.username)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.control_spacing)))
-        OutlinedTextField(email, { email = it }, label = { Text(stringResource(R.string.email)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text(stringResource(R.string.email)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.control_spacing)))
-        OutlinedTextField(password, { password = it }, label = { Text(stringResource(R.string.password)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-        state.error?.let { Text(it, color = MaterialTheme.colorScheme.error, modifier = Modifier.padding(top = dimensionResource(R.dimen.error_top_padding))) }
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text(stringResource(R.string.password)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
+        state.error?.let {
+            Text(
+                it,
+                color = MaterialTheme.colorScheme.error,
+                modifier = Modifier.padding(top = dimensionResource(R.dimen.error_top_padding))
+            )
+        }
         Spacer(Modifier.height(dimensionResource(R.dimen.button_spacing)))
-        Button(enabled = !state.loading && username.isNotBlank() && email.contains("@") && password.length >= 8, onClick = { vm.register(username, email, password, onRegistered) }, modifier = Modifier.fillMaxWidth()) {
+        Button(
+            enabled = !state.loading &&
+                username.isNotBlank() &&
+                email.contains("@") &&
+                password.length >= 8,
+            onClick = { vm.register(username, email, password, onRegistered) },
+            modifier = Modifier.fillMaxWidth()
+        ) {
             Text(stringResource(if (state.loading) R.string.register_loading else R.string.register))
         }
-        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.login_prompt)) }
+        TextButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) {
+            Text(stringResource(R.string.login_prompt))
+        }
     }
 }

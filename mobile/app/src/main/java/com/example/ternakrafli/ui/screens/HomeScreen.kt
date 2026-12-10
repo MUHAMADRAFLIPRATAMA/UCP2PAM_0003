@@ -49,7 +49,13 @@ fun HomeScreen(vm: TernakViewModel, onLogout: () -> Unit, onAdd: () -> Unit, onE
         if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
         state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
         LazyColumn(verticalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.list_item_spacing))) {
-            items(state.items, key = { it.id }) { item -> HewanCard(item, onDelete = { vm.delete(item.id) }, onEdit = { onEdit(item) }) }
+            items(state.items, key = { it.id }) { item ->
+                HewanCard(
+                    item,
+                    onDelete = { vm.delete(item.id) },
+                    onEdit = { onEdit(item) }
+                )
+            }
         }
     }
 }

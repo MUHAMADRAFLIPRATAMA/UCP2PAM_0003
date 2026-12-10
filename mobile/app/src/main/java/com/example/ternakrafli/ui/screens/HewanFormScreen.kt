@@ -34,13 +34,37 @@ fun HewanFormScreen(vm: TernakViewModel, item: Hewan?, onSaved: () -> Unit, onBa
             style = MaterialTheme.typography.headlineMedium
         )
         Spacer(Modifier.height(dimensionResource(R.dimen.form_title_spacing)))
-        OutlinedTextField(nama, { nama = it }, label = { Text(stringResource(R.string.name)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(
+            value = nama,
+            onValueChange = { nama = it },
+            label = { Text(stringResource(R.string.name)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.small_spacing)))
-        OutlinedTextField(jenis, { jenis = it }, label = { Text(stringResource(R.string.type)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(
+            value = jenis,
+            onValueChange = { jenis = it },
+            label = { Text(stringResource(R.string.type)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.small_spacing)))
-        OutlinedTextField(tanggal, { tanggal = it }, label = { Text(stringResource(R.string.birth_date)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(
+            value = tanggal,
+            onValueChange = { tanggal = it },
+            label = { Text(stringResource(R.string.birth_date)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.small_spacing)))
-        OutlinedTextField(harga, { harga = it.filter(Char::isDigit) }, label = { Text(stringResource(R.string.price)) }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+        OutlinedTextField(
+            value = harga,
+            onValueChange = { harga = it.filter(Char::isDigit) },
+            label = { Text(stringResource(R.string.price)) },
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true
+        )
         Spacer(Modifier.height(dimensionResource(R.dimen.small_spacing)))
         Text(stringResource(R.string.status))
         Row { listOf(availableStatus, soldStatus).forEach { value ->
